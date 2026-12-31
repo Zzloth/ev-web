@@ -6,3 +6,7 @@ CREATE TABLE Charging_Stations (id VARCHAR(40) PRIMARY KEY, name VARCHAR(160) NO
 CREATE TABLE B2B_Operators (id INT AUTO_INCREMENT PRIMARY KEY, org_name VARCHAR(160) NOT NULL, contact_email VARCHAR(255), api_key_hash VARCHAR(255));
 -- Extra (website booking feature):
 CREATE TABLE Reservations (id VARCHAR(40) PRIMARY KEY, station_id VARCHAR(40) NOT NULL, connector VARCHAR(40), vehicle_id VARCHAR(40), driver_name VARCHAR(120), start_at DATETIME NOT NULL, duration_min INT NOT NULL, status ENUM('confirmed','cancelled') DEFAULT 'confirmed', created_at DATETIME DEFAULT CURRENT_TIMESTAMP, INDEX (station_id, start_at), FOREIGN KEY (station_id) REFERENCES Charging_Stations(id));
+-- Device code linking
+ALTER TABLE Vehicles
+ADD COLUMN pairing_code_hash CHAR(64) UNIQUE,
+ADD COLUMN linked_at DATETIME NULL;
